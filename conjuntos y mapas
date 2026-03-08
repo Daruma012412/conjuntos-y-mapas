@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+
+class Program
+{
+    static void Main()
+    {
+        // Mapa: equipo -> conjunto de jugadores
+        Dictionary<string, HashSet<string>> equipos = new Dictionary<string, HashSet<string>>();
+
+        // Crear equipos
+        equipos["Tigres"] = new HashSet<string>();
+        equipos["Leones"] = new HashSet<string>();
+
+        // Agregar jugadores
+        equipos["Tigres"].Add("Carlos");
+        equipos["Tigres"].Add("Luis");
+
+        equipos["Leones"].Add("Andres");
+        equipos["Leones"].Add("Miguel");
+
+        // Reportería: mostrar equipos y jugadores
+        Console.WriteLine("Equipos y jugadores del torneo:\n");
+
+        foreach (var equipo in equipos)
+        {
+            Console.WriteLine("Equipo: " + equipo.Key);
+
+            foreach (var jugador in equipo.Value)
+            {
+                Console.WriteLine(" - " + jugador);
+            }
+
+            Console.WriteLine();
+        }
+
+        // Consulta de un equipo
+        Console.WriteLine("Jugadores del equipo Tigres:");
+        foreach (var jugador in equipos["Tigres"])
+        {
+            Console.WriteLine(jugador);
+        }
+    }
+}
